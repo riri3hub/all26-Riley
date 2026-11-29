@@ -113,6 +113,16 @@ class InterpreterFactory:
                     AprilTags(identity, cam, network),
                     None,
                 )
+            case Identity.TEST_CAM:
+                return DualInterpreter(
+                    cam,
+                    display1,
+                    display2,
+                    network,
+                    timestamps,
+                    AprilTags(identity, cam, network),
+                    None,
+                )
             case Identity.COLOR_DETECT_1:
                 return DualInterpreter(
                     cam,

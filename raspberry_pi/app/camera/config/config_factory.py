@@ -7,6 +7,8 @@ from app.config.identity import Identity
 from app.camera.config.config_thrifty_mjpeg import ConfigThriftyMjpeg
 from app.camera.config.config_gs_color import ConfigGsColor
 from app.camera.config.config_gs_mono import ConfigGsMono
+from app.camera.config.config_thriftiest_mjpeg import ConfigThriftiestMjpeg
+
 
 
 class ConfigFactory:
@@ -24,6 +26,8 @@ class ConfigFactory:
                 # return ConfigThriftyYuyv(size)
             case Identity.CLIMB_RIGHT:
                 return ConfigThriftyMjpeg(size)
+            case Identity.TEST_CAM:
+                return ConfigArduMjpeg(size)
             case Identity.CLIMB_LEFT :
                 return ConfigGsColor(size)
             case Identity.SHOOTER:

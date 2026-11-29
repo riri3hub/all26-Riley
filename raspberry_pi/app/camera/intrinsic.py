@@ -63,6 +63,15 @@ class Intrinsic:
                         [0, 0, 1],
                     ]
                 )
+            case Identity.TEST_CAM:
+                # Calibrated never.
+                self._mtx = np.array(
+                    [
+                        [1378.681461, 0.0, 768.4795113],
+                        [0.0, 1376.344836, 693.79454],
+                        [0, 0, 1],
+                    ]
+                )
             case Identity.BALL_DETECT:
                 # Calibrated never.
                 # TODO: do it

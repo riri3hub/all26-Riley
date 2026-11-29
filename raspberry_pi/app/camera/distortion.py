@@ -45,6 +45,11 @@ class Distortion:
                 self._dist = np.array(
                     [-0.0322, 0.0173, 0.0010, 0.0028]
                 )
+            case Identity.TEST_CAM:
+                # Calibrated never.
+                self._dist = np.array(
+                    [-0.0322, 0.0173, 0.0010, 0.0028]
+                )
             case Identity.BALL_DETECT:
                 # Calibrated never.
                 self._dist = np.array(

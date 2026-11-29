@@ -28,7 +28,7 @@ class Identity(Enum):
     Keep this synchronized with java team100.config.Camera.
     """
 
-    #
+    TEST_CAM = "1d359bfd4e7f9d7d"
     # Camera-bot 2026
     #
     CAMERA_BACK = "d44649628c20d4d4"
