@@ -21,6 +21,8 @@ public class Nosepicker extends SubsystemBase {
     private final RotaryMechanism rotary1;
     private final RotaryMechanism rotary2;
     private final double TORQUE_NM = 3.6;
+    // work up stator to 211
+    private final CurrentLimit CURRENT_LIMIT = new CurrentLimit(100, 40); 
     private double OPEN = 0;
     private double CLOSED = 1.55;
     public Nosepicker() {
@@ -34,7 +36,7 @@ public class Nosepicker extends SubsystemBase {
                 new CanId(2), 
                 NeutralMode100.BRAKE,
                 MotorPhase.REVERSE, 
-                new CurrentLimit(100, 40), // work up stator to 211
+                CURRENT_LIMIT,
                 new Friction(0, 0, 0, 0),
                 PIDConstants.makePositionPID(30), // maybe increase?
                 0,
@@ -45,7 +47,7 @@ public class Nosepicker extends SubsystemBase {
                 new CanId(5), 
                 NeutralMode100.BRAKE,
                 MotorPhase.FORWARD,
-                new CurrentLimit(100, 40), // work up stator to 211
+                CURRENT_LIMIT,
                 new Friction(0, 0, 0, 0),
                 PIDConstants.makePositionPID(30), // maybe increase?
                 0,
