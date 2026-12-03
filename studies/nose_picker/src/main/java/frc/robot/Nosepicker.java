@@ -13,6 +13,7 @@ import org.team100.lib.motor.NeutralMode100;
 import org.team100.lib.motor.rev.NeoVortexCANSparkMotor;
 import org.team100.lib.util.CanId;
 
+import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class Nosepicker extends SubsystemBase {
@@ -22,9 +23,11 @@ public class Nosepicker extends SubsystemBase {
     private final RotaryMechanism rotary2;
     private final double TORQUE_NM = 3.6;
     // work up stator to 211
-    private final CurrentLimit CURRENT_LIMIT = new CurrentLimit(100, 40); 
-    private double OPEN = 0;
+    private final CurrentLimit CURRENT_LIMIT = new CurrentLimit(110, 40); 
+    private double OPEN = -6.283;
     private double CLOSED = 1.55;
+    Command closeCommand;
+    Command openCommand;
     public Nosepicker() {
         LoggerFactory log = Logging.root();
         RobotLog robotLog = new RobotLog(log);
@@ -38,18 +41,19 @@ public class Nosepicker extends SubsystemBase {
                 MotorPhase.REVERSE, 
                 CURRENT_LIMIT,
                 new Friction(0, 0, 0, 0),
-                PIDConstants.makePositionPID(30), // maybe increase?
+                PIDConstants.makePositionPID(40), // maybe increase?
                 0,
                 0);
         m_motor2 = new NeoVortexCANSparkMotor(
                 log.name("vortex motor R"),
                 currentLog,
+
                 new CanId(5), 
                 NeutralMode100.BRAKE,
                 MotorPhase.FORWARD,
                 CURRENT_LIMIT,
                 new Friction(0, 0, 0, 0),
-                PIDConstants.makePositionPID(30), // maybe increase?
+                PIDConstants.makePositionPID(40), // maybe increase?
                 0,
                 0);
         rotary1 = new RotaryMechanism(
@@ -68,7 +72,8 @@ public class Nosepicker extends SubsystemBase {
                 1,
                 OPEN,
                 CLOSED);
-
+        closeCommand = new closeCommand(rotary1, rotary2, CLOSED);
+        openCommand = new openCommand(rotary1, rotary2, OPEN);
     }
 
     public void closeGrabber() {
@@ -87,8 +92,8 @@ public class Nosepicker extends SubsystemBase {
     }
 
     public void resetGrabber() {
-        rotary1.setUnwrappedEncoderPositionRad(OPEN);
-        rotary2.setUnwrappedEncoderPositionRad(OPEN);
+        rotary1.setUnwrappedEncoderPositionRad(0);
+        rotary2.setUnwrappedEncoderPositionRad(0);
     }
 
     public void testMotor1(int velocityRad_S) {

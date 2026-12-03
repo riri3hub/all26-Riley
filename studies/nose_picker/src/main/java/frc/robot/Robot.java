@@ -28,6 +28,9 @@ import org.team100.lib.motor.rev.NeoVortexCANSparkMotor;
 import org.team100.lib.sensor.position.incremental.IncrementalEncoder;
 import org.team100.lib.util.CanId;
 import org.team100.lib.util.Startup;
+import static org.team100.lib.util.TriggerUtil.whileTrue;
+import static org.team100.lib.util.TriggerUtil.onTrue;
+
 
 /**
  * The methods in this class are called automatically corresponding to each mode, as described in
@@ -133,16 +136,16 @@ public Robot() {
   /** This function is called periodically during operator control. */
   @Override
   public void teleopPeriodic() {
-
-
-
-    if(m_controller.b()){
-      m_nosepicker.closeGrabber();
-    }
-    if(m_controller.a()){
-      // m_nosepicker.openGrabber();
-      m_nosepicker.testMotor1(50);
-    }
+    onTrue(m_controller::a, m_nosepicker.closeCommand);
+    onTrue(m_controller::b, m_nosepicker.openCommand);
+    // if(m_controller.b()){
+    //   m_nosepicker.closeGrabber();
+    // }
+    // if(m_controller.a()){
+    //   m_nosepicker.openGrabber();
+    //   // m_nosepicker.testMotor1(50);
+    // }
+  
     if(m_controller.y()){
       m_nosepicker.stopGrabber();
       m_nosepicker.resetGrabber();
