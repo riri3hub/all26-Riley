@@ -26,8 +26,10 @@ public class Nosepicker extends SubsystemBase {
     private final CurrentLimit CURRENT_LIMIT = new CurrentLimit(110, 40); 
     private double OPEN = -6.283;
     private double CLOSED = 1.55;
-    Command closeCommand;
-    Command openCommand;
+    Command closeGrabber;
+    Command openGrabber;
+    Command stopGrabber;
+    Command resetGrabber;
     public Nosepicker() {
         LoggerFactory log = Logging.root();
         RobotLog robotLog = new RobotLog(log);
@@ -72,26 +74,28 @@ public class Nosepicker extends SubsystemBase {
                 1,
                 OPEN,
                 CLOSED);
-        closeCommand = new closeCommand(rotary1, rotary2, CLOSED);
-        openCommand = new openCommand(rotary1, rotary2, OPEN);
+        closeGrabber = new closeCommand(rotary1, rotary2, CLOSED);
+        openGrabber = new openCommand(rotary1, rotary2, OPEN);
+        stopGrabber = new stopCommand(rotary1, rotary2);
+        resetGrabber = new stopCommand(rotary1, rotary2);
     }
 
-    public void closeGrabber() {
+    public void closeGrabberM() {
         rotary1.setUnwrappedPosition(CLOSED, 0, TORQUE_NM);
         rotary2.setUnwrappedPosition(CLOSED, 0, TORQUE_NM);
     }
 
-    public void openGrabber() {
+    public void openGrabberM() {
         rotary1.setUnwrappedPosition(OPEN, 0, TORQUE_NM);
         rotary2.setUnwrappedPosition(OPEN, 0, TORQUE_NM);
     }
 
-    public void stopGrabber() {
+    public void stopGrabberM() {
         rotary1.stop();
         rotary2.stop();
     }
 
-    public void resetGrabber() {
+    public void resetGrabberM() {
         rotary1.setUnwrappedEncoderPositionRad(0);
         rotary2.setUnwrappedEncoderPositionRad(0);
     }

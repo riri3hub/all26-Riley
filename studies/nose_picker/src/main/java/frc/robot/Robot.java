@@ -136,8 +136,12 @@ public Robot() {
   /** This function is called periodically during operator control. */
   @Override
   public void teleopPeriodic() {
-    onTrue(m_controller::a, m_nosepicker.closeCommand);
-    onTrue(m_controller::b, m_nosepicker.openCommand);
+
+    // Bindings
+    whileTrue(m_controller::a, m_nosepicker.openGrabber.withName("Open"));
+    whileTrue(m_controller::b, m_nosepicker.closeGrabber.withName("Close"));
+    whileTrue(m_controller::x, m_nosepicker.stopGrabber.withName("Stop"));
+    whileTrue(m_controller::y, m_nosepicker.resetGrabber.withName("Reset"));
     // if(m_controller.b()){
     //   m_nosepicker.closeGrabber();
     // }
@@ -146,15 +150,14 @@ public Robot() {
     //   // m_nosepicker.testMotor1(50);
     // }
   
-    if(m_controller.y()){
-      m_nosepicker.stopGrabber();
-      m_nosepicker.resetGrabber();
-    }
-    if(m_controller.x()){
-      m_nosepicker.stopGrabber();
-    }
+    // if(m_controller.y()){
+    //   m_nosepicker.stopGrabber();
+    //   m_nosepicker.resetGrabber();
+    // }
+    // if(m_controller.x()){
+    //   m_nosepicker.stopGrabber();
+    // }
 
-    // *** OWEN find out the degree you want this to be at for lifting
     // m_dutyCycle = m_controller.leftY()/30.0;
     // m_motor.setDutyCycle(m_dutyCycle);
 
