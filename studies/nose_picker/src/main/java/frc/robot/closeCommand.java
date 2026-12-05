@@ -7,7 +7,7 @@ public class closeCommand extends Command {
     RotaryMechanism m_rotary1;
     RotaryMechanism m_rotary2;
     double m_closed;
-    private final double TORQUE_NM = 3.6;
+    private final double TORQUE_NM = 90;
 
 
     public closeCommand(RotaryMechanism rotary1, RotaryMechanism rotary2, double closed) {

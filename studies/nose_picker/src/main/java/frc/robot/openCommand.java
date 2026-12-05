@@ -7,7 +7,7 @@ public class openCommand extends Command {
     RotaryMechanism m_rotary1;
     RotaryMechanism m_rotary2;
     double m_open;
-    private final double TORQUE_NM = 3.6;
+    private final double TORQUE_NM = 90;
 
 
     public openCommand(RotaryMechanism rotary1, RotaryMechanism rotary2, double open) {

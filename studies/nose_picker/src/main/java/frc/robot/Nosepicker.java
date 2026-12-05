@@ -21,11 +21,11 @@ public class Nosepicker extends SubsystemBase {
     private final NeoVortexCANSparkMotor m_motor2;
     private final RotaryMechanism rotary1;
     private final RotaryMechanism rotary2;
-    private final double TORQUE_NM = 3.6;
+    private final double TORQUE_NM = 90;
     // work up stator to 211
     private final CurrentLimit CURRENT_LIMIT = new CurrentLimit(110, 40); 
     private double OPEN = -6.283;
-    private double CLOSED = 1.55;
+    private double CLOSED = 1;
     Command closeGrabber;
     Command openGrabber;
     Command stopGrabber;
@@ -40,10 +40,10 @@ public class Nosepicker extends SubsystemBase {
                 currentLog,
                 new CanId(2), 
                 NeutralMode100.BRAKE,
-                MotorPhase.REVERSE, 
+                MotorPhase.FORWARD, 
                 CURRENT_LIMIT,
                 new Friction(0, 0, 0, 0),
-                PIDConstants.makePositionPID(40), // maybe increase?
+                PIDConstants.makePositionPID(1), // maybe increase?
                 0,
                 0);
         m_motor2 = new NeoVortexCANSparkMotor(
@@ -51,10 +51,10 @@ public class Nosepicker extends SubsystemBase {
                 currentLog,
                 new CanId(5), 
                 NeutralMode100.BRAKE,
-                MotorPhase.FORWARD,
+                MotorPhase.REVERSE,
                 CURRENT_LIMIT,
                 new Friction(0, 0, 0, 0),
-                PIDConstants.makePositionPID(40), // maybe increase?
+                PIDConstants.makePositionPID(1), // maybe increase?
                 0,
                 0);
         rotary1 = new RotaryMechanism(
@@ -62,7 +62,7 @@ public class Nosepicker extends SubsystemBase {
                 m_motor1,
                 m_motor1.encoder(),
                 0,
-                1,
+                25,
                 OPEN,
                 CLOSED);
         rotary2 = new RotaryMechanism(
@@ -70,7 +70,7 @@ public class Nosepicker extends SubsystemBase {
                 m_motor2,
                 m_motor2.encoder(),
                 0,
-                1,
+                25,
                 OPEN,
                 CLOSED);
         closeGrabber = new closeCommand(rotary1, rotary2, CLOSED);

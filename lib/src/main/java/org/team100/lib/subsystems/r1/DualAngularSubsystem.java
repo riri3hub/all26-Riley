@@ -13,6 +13,7 @@ import org.team100.lib.motor.Motor;
 import org.team100.lib.motor.MotorPhase;
 import org.team100.lib.motor.NeutralMode100;
 import org.team100.lib.motor.ctre.KrakenX44Motor;
+import org.team100.lib.motor.rev.NeoVortexCANSparkMotor;
 import org.team100.lib.motor.sim.SimulatedMotor;
 import org.team100.lib.music.Music;
 import org.team100.lib.music.Player;
@@ -55,10 +56,10 @@ public class DualAngularSubsystem extends SubsystemBase implements Music {
         final Motor m1;
         final Motor m2;
         if (enable && RobotBase.isReal()) {
-            m1 = new KrakenX44Motor(
-                    m_log1, currentLog, canId1, neutral, phase1, limit, friction, pid);
-            m2 = new KrakenX44Motor(
-                    m_log2, currentLog, canId2, neutral, phase2, limit, friction, pid);
+            m1 = new NeoVortexCANSparkMotor(
+                    m_log1, currentLog, canId1, neutral, phase1, limit, friction, pid, 0, 0);
+            m2 = new NeoVortexCANSparkMotor(
+                    m_log2, currentLog, canId2, neutral, phase2, limit, friction, pid, 0, 0);
         } else {
             m1 = new SimulatedMotor(m_log1, 600);
             m2 = new SimulatedMotor(m_log2, 600);
