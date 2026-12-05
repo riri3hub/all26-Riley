@@ -17,7 +17,7 @@ public class closeCommand extends Command {
     }
     @Override
     public void execute(){
-        System.out.println("executing");
+        System.out.println("executing close");
         m_rotary1.setUnwrappedPosition(m_closed, 0, TORQUE_NM);
         m_rotary2.setUnwrappedPosition(m_closed, 0, TORQUE_NM);
     }

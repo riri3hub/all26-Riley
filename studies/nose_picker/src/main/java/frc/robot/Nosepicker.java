@@ -49,7 +49,6 @@ public class Nosepicker extends SubsystemBase {
         m_motor2 = new NeoVortexCANSparkMotor(
                 log.name("vortex motor R"),
                 currentLog,
-
                 new CanId(5), 
                 NeutralMode100.BRAKE,
                 MotorPhase.FORWARD,
@@ -80,20 +79,20 @@ public class Nosepicker extends SubsystemBase {
         resetGrabber = new stopCommand(rotary1, rotary2);
     }
 
-    public void closeGrabberM() {
-        rotary1.setUnwrappedPosition(CLOSED, 0, TORQUE_NM);
-        rotary2.setUnwrappedPosition(CLOSED, 0, TORQUE_NM);
-    }
+    // public void closeGrabberM() {
+    //     rotary1.setUnwrappedPosition(CLOSED, 0, TORQUE_NM);
+    //     rotary2.setUnwrappedPosition(CLOSED, 0, TORQUE_NM);
+    // }
 
     public void openGrabberM() {
         rotary1.setUnwrappedPosition(OPEN, 0, TORQUE_NM);
         rotary2.setUnwrappedPosition(OPEN, 0, TORQUE_NM);
     }
 
-    public void stopGrabberM() {
-        rotary1.stop();
-        rotary2.stop();
-    }
+    // public void stopGrabberM() {
+    //     rotary1.stop();
+    //     rotary2.stop();
+    // }
 
     public void resetGrabberM() {
         rotary1.setUnwrappedEncoderPositionRad(0);

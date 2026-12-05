@@ -51,7 +51,7 @@ private final Falcon500Motor m_motor;
 private final Nosepicker m_nosepicker;
 
 private double m_velocityf = 0;
-private double m_dutyCycle = 0;
+private double m_dutyCycle;
 private DriverXboxControl m_controller;
 
 public Robot() {
@@ -68,7 +68,7 @@ public Robot() {
             new CanId(18), 
             NeutralMode100.COAST,
             MotorPhase.FORWARD,
-            new CurrentLimit(30, 30),
+            new CurrentLimit(250, 30),
             new Friction(0, 0, 0, 0),
             PIDConstants.makePositionPID(10));
     m_nosepicker = new Nosepicker();
@@ -138,10 +138,13 @@ public Robot() {
   public void teleopPeriodic() {
 
     // Bindings
-    whileTrue(m_controller::a, m_nosepicker.openGrabber.withName("Open"));
-    whileTrue(m_controller::b, m_nosepicker.closeGrabber.withName("Close"));
-    whileTrue(m_controller::x, m_nosepicker.stopGrabber.withName("Stop"));
-    whileTrue(m_controller::y, m_nosepicker.resetGrabber.withName("Reset"));
+    whileTrue(m_controller::a, m_nosepicker.openGrabber);
+    whileTrue(m_controller::y, m_nosepicker.closeGrabber);
+    whileTrue(m_controller::x, m_nosepicker.stopGrabber);
+
+    
+    // m_motor.setDutyCycle(1);
+
     // if(m_controller.b()){
     //   m_nosepicker.closeGrabber();
     // }

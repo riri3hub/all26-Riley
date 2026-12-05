@@ -17,7 +17,7 @@ public class openCommand extends Command {
     }
     @Override
     public void execute(){
-        System.out.println("executing");
+        System.out.println("executing open");
         m_rotary1.setUnwrappedPosition(m_open, 0, TORQUE_NM);
         m_rotary2.setUnwrappedPosition(m_open, 0, TORQUE_NM);
     }
